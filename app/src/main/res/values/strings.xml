@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LM Control Familiar</string>
+    <string name="device_admin_label">LM Control Familiar — Supervisión</string>
+    <string name="device_admin_description">Permite que LM Control Familiar supervise este dispositivo familiar: aplicar bloqueos y límites de aplicaciones aprobados por la familia. Solo funciona cuando el dispositivo se configura como supervisado.</string>
+</resources>
