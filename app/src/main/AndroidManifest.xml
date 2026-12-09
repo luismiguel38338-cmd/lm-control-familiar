@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Red: sincronización con Firebase (Fase 2). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Notificaciones: avisos visibles de supervisión y de solicitudes. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Cámara: SOLO se usa en el dispositivo supervisado, después de que la
+         persona toque "Permitir" en la pantalla visible de consentimiento.
+         Nunca en segundo plano y nunca sin aviso en pantalla. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- Inventario de aplicaciones instaladas en el dispositivo supervisado.
+         Nota: Google Play restringe QUERY_ALL_PACKAGES; para distribución
+         fuera de Play (APK directo / LM Store) es viable, y dentro de la app
+         solo se usa en el rol "dispositivo supervisado". -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_launcher_placeholder"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/ic_launcher_placeholder"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.LMFamilyControl"
+        android:usesCleartextTraffic="false">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Controlador de políticas de dispositivo (DPC).
+             La app solo puede bloquear/limitar aplicaciones de verdad cuando
+             está aprovisionada como Device Owner o Profile Owner. Este
+             receptor es el punto de entrada oficial de Android para eso.
+             android:permission BIND_DEVICE_ADMIN es obligatorio. -->
+        <receiver
+            android:name=".dpc.LmDeviceAdminReceiver"
+            android:description="@string/device_admin_description"
+            android:exported="true"
+            android:label="@string/device_admin_label"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/device_admin" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>
