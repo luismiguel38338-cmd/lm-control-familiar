@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "420308045377",
+    "project_id": "lm-control-familiar",
+    "storage_bucket": "lm-control-familiar.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:420308045377:android:c8048932e872dfe5f680c0",
+        "android_client_info": {
+          "package_name": "com.lmproduce.lmfamilycontrol"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "420308045377-p0lj1re3mmc2f7shtrfvajn5jgbgn481.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.lmproduce.lmfamilycontrol",
+            "certificate_hash": "9f4e52c91deede41f7e6662221d8b72faa8a7cfa"
+          }
+        },
+        {
+          "client_id": "420308045377-mfeb7gs5881i6aut07ebnpufvbu04mq3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCmBEedVU_QVzZE5zgwGl_Y9qBOJnAf0cU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "420308045377-mfeb7gs5881i6aut07ebnpufvbu04mq3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
