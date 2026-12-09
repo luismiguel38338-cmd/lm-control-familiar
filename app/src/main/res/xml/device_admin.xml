@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Políticas declaradas para el administrador de dispositivo.
+
+  OJO — honestidad técnica: estas etiquetas NO dan por sí solas el poder de
+  bloquear aplicaciones. El bloqueo real de apps (ocultar/suspender paquetes)
+  lo hace DevicePolicyManager SOLO cuando la app es Device Owner o
+  Profile Owner del dispositivo supervisado. Sin ese aprovisionamiento,
+  Android no permite bloquear apps de terceros y la app lo muestra como
+  "requiere activación de supervisión".
+-->
+<device-admin xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-policies>
+        <limit-password />
+        <watch-login />
+        <force-lock />
+        <wipe-data />
+    </uses-policies>
+</device-admin>
